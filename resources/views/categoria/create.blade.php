@@ -1,0 +1,61 @@
+@extends('template')
+
+@section('title', 'Crear categoria')
+
+@push('css')
+    <style>
+        #descripcion {
+            resize: none;
+        }
+    </style>
+@endpush
+
+@section('content')
+    <div class="container-fluid px-4">
+        <img class="rounded float-end" src="{{ asset('assets/img/crear-categoria.png') }}" width="100" height="100" />
+        <h1 class="mt-4 text-center">Crear Categorías</h1>
+        <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item "><a href="{{ route('panel') }}">Inicio</a></li>
+            <li class="breadcrumb-item "><a href="{{ route('categorias.index') }}">Categorías</a></li>
+            <li class="breadcrumb-item active">Crear Categorías</li>
+        </ol>
+        <div class="container border border-3 border-primary rounded p-4 mt-3">
+            <form action="{{ route('categorias.store') }}" method="POST">
+                @csrf
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" name="nombre" id="nombre" class="form-control" value="{{old('nombre')}}">
+                    @error('nombre')
+                        <small class="text-danger">{{ '*' . $message }}</small>
+                    @enderror
+                </div>
+                <div class="mb-3">
+                    <label for="descripcion" class="form-label">Descripcion</label>
+                    <textarea class="form-control" name="descripcion" id="descripcion" rows="3">{{ old('descripcion') }}</textarea>
+                    @error('descripcion')
+                        <small class="text-danger">{{ '*' . $message }}</small>
+                    @enderror
+                </div>
+                <div class="text-center">                    
+                    <button type="submit" class="btn btn-outline-primary">
+                        <span class="icon-wrapper">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                        <span>Agregar Categoría</span>
+                    </button>
+                    <a href="{{ route('categorias.index') }}" class="btn btn-secondary">
+                        <span class="icon-wrapper">
+                            <i class="fa-solid fa-xmark"></i>
+                        </span>
+                        <span>Cancelar</span>
+                    </a>
+                </div>
+            </form>
+            
+        </div>
+
+    </div>
+@endsection
+
+@push('js')
+@endpush
