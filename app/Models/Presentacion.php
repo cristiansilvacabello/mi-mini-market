@@ -5,16 +5,20 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Presentacione extends Model
+class Presentacion extends Model
 {
     use HasFactory;
 
-    public function productos(){
+    protected $table = 'presentaciones';
+
+    public function productos()
+    {
         return $this->belongsToMany(Producto::class);
     }
 
-    public function caracteristica(){
-     return $this->belongsTo(Caracteristica::class);
+    public function caracteristica()
+    {
+        return $this->belongsTo(Caracteristica::class);
     }
 
     protected $fillable = ['caracteristica_id'];

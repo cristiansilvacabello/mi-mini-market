@@ -8,24 +8,21 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('personas', function (Blueprint $table) {
-            // 1. Eliminar índice único sobre documento_id si existe
-            $sm = Schema::getConnection()->getDoctrineSchemaManager();
-            $indexes = $sm->listTableIndexes('personas');
-            if (isset($indexes['personas_documento_id_unique'])) {
-                $table->dropUnique('personas_documento_id_unique');
-            }
-
-            // 2. Crear índice único compuesto documento_id + numero_documento
+        Schema::create('personas', function (Blueprint $table) {
+            $table->id();
+            $table->string('razon_social', 80);
+            $table->string('direccion', 80);
+            $table->string('tipo_persona', 200);
+            $table->tinyInteger('estado')->default(1);
+            $table->foreignId('documento_id')->constrained('documentos')->onDelete('cascade');
+            $table->string('numero_documento', 20)->nullable();
+            $table->timestamps();
             $table->unique(['documento_id', 'numero_documento'], 'unique_documento_numero');
         });
     }
 
     public function down(): void
     {
-        Schema::table('personas', function (Blueprint $table) {
-            $table->dropUnique('unique_documento_numero');
-            $table->unique('documento_id', 'personas_documento_id_unique');
-        });
+        Schema::dropIfExists('personas');
     }
 };

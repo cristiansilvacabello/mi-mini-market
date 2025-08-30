@@ -14,9 +14,9 @@ class Persona extends Model
       return $this->belongsTo(Documento::class);
    }
 
-   public function proveedore()
+   public function proveedores()
    {
-      return $this->hasOne(Proveedore::class);
+      return $this->hasOne(Proveedor::class);
    }
 
    public function cliente()

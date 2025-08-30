@@ -9,16 +9,19 @@ class Caracteristica extends Model
 {
     use HasFactory;
 
-   public function categoria(){
-    return $this->hasOne(Categoria::class);
-   }
+    public function categoria()
+    {
+        return $this->hasOne(Categoria::class);
+    }
 
-   public function marca(){
-    return $this->hasOne(Marca::class);
-   }
+    public function marca()
+    {
+        return $this->hasOne(Marca::class);
+    }
 
-   public function presentacione(){
-    return $this->hasOne(Presentacione::class);
-   }
-   protected $fillable = ['nombre','descripcion'];
+    public function presentacione()
+    {
+        return $this->hasOne(Presentacion::class);
+    }
+    protected $fillable = ['nombre', 'descripcion'];
 }

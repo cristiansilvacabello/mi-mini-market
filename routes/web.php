@@ -14,26 +14,34 @@ use App\Http\Controllers\loginController;
 use App\Http\Controllers\logoutController;
 use App\Http\Controllers\roleController;
 use App\Http\Controllers\userController;
+use App\Http\Middleware\RedirectIfAuthenticated;
 
-Route::get('/',[homeController::class,'index'])->name('panel');
-
-
+Route::get('/', [homeController::class, 'index'])->name('panel');
 Route::resources([
-    'categorias' => categoriaController::class,
-    'presentaciones' => PresentacionController::class,
-    'marcas' => marcaController::class,
-    'productos' => ProductoController::class,
-    'clientes' => clienteController::class,
-    'proveedores' => ProveedorController::class,
-    'compras' => CompraController::class,
-    'ventas'=>ventaController::class,
-    'users'=>userController::class,
-    'roles'=>roleController::class
-]);
 
-Route::get('/login',[loginController::class,'index'])->name('login');
-Route::post('/login',[loginController::class,'login']);
-Route::get('/logout',[logoutController::class,'logout'])->name('logout');
+    'presentaciones' => PresentacionController::class,
+
+]);
+Route::middleware([RedirectIfAuthenticated::class])->group(function () {
+    Route::resources([
+        'categorias' => categoriaController::class,
+
+        'marcas' => marcaController::class,
+        'productos' => ProductoController::class,
+        'clientes' => clienteController::class,
+        'proveedores' => ProveedorController::class,
+        'compras' => CompraController::class,
+        'ventas' => ventaController::class,
+        'users' => userController::class,
+        'roles' => roleController::class
+    ]);
+});
+
+
+
+Route::get('/login', [loginController::class, 'index'])->name('login');
+Route::post('/login', [loginController::class, 'login']);
+Route::get('/logout', [logoutController::class, 'logout'])->name('logout');
 
 Route::get('/401', function () {
     return view('pages.401');

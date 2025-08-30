@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\storePresentacionRequest;
 use App\Http\Requests\UpdatePresentacionaRequest;
 use App\Models\Caracteristica;
-use App\Models\Presentacione;
+use App\Models\Presentacion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Exception;
@@ -18,7 +18,7 @@ class presentacionController extends Controller
     public function index()
     {
         //return view('presentacione.index');
-        $presentaciones = Presentacione::with('caracteristica')->latest()->get();
+        $presentaciones = Presentacion::with('caracteristica')->latest()->get();
         return view('presentacione.index', ['presentacione' => $presentaciones]);
     }
 
@@ -61,7 +61,7 @@ class presentacionController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Presentacione $presentacione)
+    public function edit(Presentacion $presentacione)
     {
         //dd($presentaciones);
         return view('presentacione.edit', ['presentacione' => $presentacione]);
@@ -71,7 +71,7 @@ class presentacionController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdatePresentacionaRequest $request, Presentacione $presentacione)
+    public function update(UpdatePresentacionaRequest $request, Presentacion $presentacione)
     {
         Caracteristica::where('id', $presentacione->caracteristica->id)
             ->update($request->validated());
@@ -87,7 +87,7 @@ class presentacionController extends Controller
     public function destroy(string $id)
     {
         $message ='';
-        $presentacione = Presentacione::find($id);
+        $presentacione = Presentacion::find($id);
         if ($presentacione->caracteristica->estado == 1) {
             Caracteristica::where('id', $presentacione->caracteristica->id)
                 ->update([
