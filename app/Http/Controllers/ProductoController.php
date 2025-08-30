@@ -6,7 +6,7 @@ use App\Http\Requests\StoreProductoRequest;
 use App\Http\Requests\UpdateProductoRequest;
 use App\Models\Categoria;
 use App\Models\Marca;
-use App\Models\Presentacione;
+use App\Models\Presentacion;
 use App\Models\Producto;
 use Exception;
 use Illuminate\Http\Request;
@@ -20,7 +20,7 @@ class ProductoController extends Controller
      */
     public function index()
     {
-        $productos = Producto::with('categorias.caracteristica', 'marca.caracteristica', 'presentacione.caracteristica')->latest()->get();
+        $productos = Producto::with('categorias.caracteristica', 'marca.caracteristica', 'presentacion.caracteristica')->latest()->get();
         //dd($productos);
         return view('producto.index', compact('productos'));
     }
@@ -35,7 +35,7 @@ class ProductoController extends Controller
             ->where('c.estado', 1)
             ->get();
 
-        $presentaciones = Presentacione::join('caracteristicas as c', 'presentaciones.caracteristica_id', '=', 'c.id')
+        $presentaciones = Presentacion::join('caracteristicas as c', 'presentaciones.caracteristica_id', '=', 'c.id')
             ->select('presentaciones.id as id', 'c.nombre as nombre')
             ->where('c.estado', 1)
             ->get();
@@ -79,7 +79,7 @@ class ProductoController extends Controller
                 'fecha_vencimiento' => $request->fecha_vencimiento,
                 'img_path' => $name,
                 'marca_id' => $request->marca_id,
-                'presentacione_id' => $request->presentacione_id
+                'presentacion_id' => $request->presentacione_id
             ]);
             $producto->save();
 
@@ -119,7 +119,7 @@ class ProductoController extends Controller
             ->where('c.estado', 1)
             ->get();
 
-        $presentaciones = Presentacione::join('caracteristicas as c', 'presentaciones.caracteristica_id', '=', 'c.id')
+        $presentaciones = Presentacion::join('caracteristicas as c', 'presentaciones.caracteristica_id', '=', 'c.id')
             ->select('presentaciones.id as id', 'c.nombre as nombre')
             ->where('c.estado', 1)
             ->get();
@@ -160,7 +160,7 @@ class ProductoController extends Controller
                 'fecha_vencimiento' => $request->fecha_vencimiento,
                 'img_path' => $name,
                 'marca_id' => $request->marca_id,
-                'presentacione_id' => $request->presentacione_id
+                'presentacion_id' => $request->presentacione_id
             ]);
             $producto->save();
 

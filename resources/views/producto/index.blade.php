@@ -69,13 +69,14 @@
                         </tr>
                     </thead>
                     <tbody>
+                        
                         @foreach ($productos as $item)
                             <tr>
                                 <td>{{ $item->codigo }}</td>
                                 <td>{{ $item->nombre }}</td>
                                 <!-- <td>{{ $item->descripcion }}</td>-->
                                 <td>{{ $item->marca->caracteristica->nombre }}</td>
-                                <td>{{ $item->presentacione->caracteristica->nombre }}</td>
+                                <td>{{ $item->presentacion->caracteristica->nombre }}</td>
                                 <td>
                                     @foreach ($item->categorias as $category)
                                         <div class="container">

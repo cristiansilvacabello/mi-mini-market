@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('documentos', function (Blueprint $table) {
             $table->id();
-            $table->string('tipo_documento',30);
-            $table->string('numero_documento',20);
+            $table->string('tipo_documento', 30)->comment('Tipo de documento: DNI, RUC, PASAPORTE, OTRO');
+            // $table->string('numero_documento', 20);
             $table->timestamps();
         });
     }

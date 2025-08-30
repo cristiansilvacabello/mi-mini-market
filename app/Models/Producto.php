@@ -10,6 +10,16 @@ class Producto extends Model
 {
    use HasFactory;
 
+   protected $fillable = [
+      'codigo',
+      'nombre',
+      'descripcion',
+      'fecha_vencimiento',
+      'img_path',
+      'marca_id',
+      'presentacion_id',
+   ];
+
    public function compras()
    {
       return $this->belongsToMany(Compra::class)->withTimestamps()
@@ -22,11 +32,6 @@ class Producto extends Model
          ->withPivot('cantidad', 'precio_venta', 'descuento')
          ->withTimestamps();
    }
-   /*public function ventas()
-   {
-      return $this->belongsToMany(Venta::class)->withTimestamps()
-         ->wherePivot('cantidad', 'precio_venta', 'descuento');
-   }*/
 
    public function categorias()
    {
@@ -38,9 +43,9 @@ class Producto extends Model
       return $this->belongsTo(Marca::class);
    }
 
-   public function presentacione()
+   public function presentacion()
    {
-      return $this->belongsTo(Presentacione::class);
+      return $this->belongsTo(Presentacion::class);
    }
 
 

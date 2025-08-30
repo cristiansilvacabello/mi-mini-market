@@ -18,13 +18,12 @@ class Compra extends Model
         'proveedore_id'
     ];
 
-    public function proveedore()
+    public function proveedores()
     {
-        return $this->belongsTo(proveedore::class);
-
+        return $this->belongsTo(Proveedor::class);
     }
 
-    public function comprobante()
+    public function comprobantes()
     {
         return $this->belongsTo(Comprobante::class);
     }

@@ -6,7 +6,7 @@ use App\Http\Requests\StoreCompraRequest;
 use App\Models\Compra;
 use App\Models\Comprobante;
 use App\Models\Producto;
-use App\Models\Proveedore;
+use App\Models\Proveedor;
 use Exception;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -36,7 +36,7 @@ class CompraController extends Controller
      */
     public function create()
     {
-        $proveedores = Proveedore::whereHas('persona', function ($query) {
+        $proveedores = Proveedor::whereHas('persona', function ($query) {
             $query->where('estado', 1);
         })->get();
         $comprobantes = Comprobante::all();

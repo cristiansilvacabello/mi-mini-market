@@ -7,7 +7,7 @@ use App\Http\Requests\UpdateProveedorRequest;
 use Illuminate\Http\Request;
 use App\Models\Documento;
 use App\Models\Persona;
-use App\Models\Proveedore;
+use App\Models\Proveedor;
 use Illuminate\Support\Facades\DB;
 use Exception;
 use Illuminate\Support\Facades\Log;
@@ -19,7 +19,7 @@ class ProveedorController extends Controller
      */
     public function index()
     {
-        $proveedores = Proveedore::with('persona.documento')->latest()->get();
+        $proveedores = Proveedor::with('persona.documento')->latest()->get();
         return view('proveedore.index', compact('proveedores'));
     }
 
@@ -113,7 +113,7 @@ class ProveedorController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Proveedore $proveedore)
+    public function edit(Proveedor $proveedore)
     {
         $proveedore->load('persona.documento');
         $documentos = Documento::all();
@@ -123,7 +123,7 @@ class ProveedorController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateProveedorRequest $request, Proveedore $proveedore)
+    public function update(UpdateProveedorRequest $request, Proveedor $proveedore)
     {
         try {
 

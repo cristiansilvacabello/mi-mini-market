@@ -8,14 +8,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Categoria extends Model
 {
     use HasFactory;
+    protected $fillable = ['nombre', 'descripcion'];
 
-   public function productos(){
-    return $this->belongsToMany(Producto::class)->withTimestamps();
-   }
-
-    public function caracteristica(){
-     return $this->belongsTo(Caracteristica::class);
+    public function productos()
+    {
+        return $this->belongsToMany(Producto::class)->withTimestamps();
     }
-    
-    protected $fillable = ['caracteristia_id'];
+
+    public function caracteristica()
+    {
+        return $this->belongsTo(Caracteristica::class);
+    }
 }

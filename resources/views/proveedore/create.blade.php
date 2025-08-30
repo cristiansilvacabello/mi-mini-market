@@ -20,6 +20,7 @@
             <li class="breadcrumb-item "><a href="{{ route('proveedores.index') }}">Distribuidores</a></li>
             <li class="breadcrumb-item active">Crear Distribuidor</li>
         </ol>
+        {{$errors}}
         <div class="container border border-3 border-primary rounded p-4 mt-3">
             <form action="{{ route('proveedores.store') }}" method="POST">
                 @csrf

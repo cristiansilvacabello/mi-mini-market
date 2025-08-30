@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Models\Producto;
 use App\Models\Cliente;
 use App\Models\Categoria;
-use App\Models\Proveedore;
+use App\Models\Proveedor;
 use Illuminate\Support\Facades\DB;
 
 
@@ -28,7 +28,7 @@ class homeController extends Controller
         $productCount = Producto::count();
         $clientCount = Cliente::count();
         $categoryCount = Categoria::count();
-        $proveedorCount = Proveedore::count();
+        $proveedorCount = Proveedor::count();
 
         // Datos para el chart: cantidad en stock de cada producto
         $productosStock = Producto::all(); // Trae todos los productos

@@ -10,19 +10,7 @@ return new class extends Migration
      * Run the migrations.
      */
 
-    public function up()
-    {
-        Schema::create('producto_venta', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('venta_id')->constrained('ventas')->onDelete('cascade');
-            $table->foreignId('producto_id')->constrained('productos')->onDelete('cascade');
-            $table->integer('cantidad');
-            $table->decimal('precio_venta', 10, 2);
-            $table->decimal('descuento', 10, 2)->default(0);
-            $table->timestamps();
-        });
-    }
-    /*public function up(): void
+    public function up(): void
     {
         Schema::create('producto_venta', function (Blueprint $table) {
             $table->id();
@@ -33,7 +21,7 @@ return new class extends Migration
             $table->decimal('descuento',10,2);
             $table->timestamps();
         });
-    }*/
+    }
 
     /**
      * Reverse the migrations.

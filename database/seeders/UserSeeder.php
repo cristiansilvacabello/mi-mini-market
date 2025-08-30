@@ -2,31 +2,26 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Permission;
-use Spatie\Permission\Models\Role;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $user =  User::create([
-            'name' => 'Cristian Silva',
-            'email' => 'admin@gmail.com',
-            'password' => bcrypt('291284pino')
+        $admin = User::create([
+            'name' => 'Administrador',
+            'email' => 'admin@minimarket.com',
+            'password' => Hash::make('password')
         ]);
+        $admin->assignRole('Administrador');
 
-        //Usuario administrador
-        $rol = Role::create(['name'=>'administrador']);
-        $permisos = Permission::pluck('id','id')->all();
-        $rol->syncPermissions($permisos);
-        //$user=User::find(1);
-        $user->assignRole('administrador');
-
+        $vendedor = User::create([
+            'name' => 'Vendedor',
+            'email' => 'vendedor@minimarket.com',
+            'password' => Hash::make('password')
+        ]);
+        $vendedor->assignRole('Vendedor');
     }
 }
